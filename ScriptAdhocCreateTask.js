@@ -490,3 +490,13 @@ function adhocResetCreateTask() {
   adhocSelectedFile = null;
   adhocSelectedFile64String = "";
 }
+
+
+function adhocBackCreateTask()   {
+  SHOW_CONFIRMATION_POPUP("Are you sure you want to go back? All data will be lost.",action_adhocBackCreateTask);
+}
+
+function action_adhocBackCreateTask() {
+adhocResetCreateTask();
+  SHOW_SPECIFIC_DIV("menuPopup");
+}
