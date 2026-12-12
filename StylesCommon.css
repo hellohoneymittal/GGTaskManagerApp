@@ -2328,6 +2328,27 @@ input[type="radio"] {
   border-bottom: 1px solid #ddd;
 }
 
+.popup .liveSearchUL li input[type="checkbox"] {
+  width: auto;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+
+.popup .liveSearchSelectedItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+
+.popup .liveSearchSelectedItem {
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: #e8f0fe;
+  color: #333;
+  font-size: 0.9em;
+}
+
 .popup .liveSearchUL li:hover {
   background-color: #f0f0f0;
 }

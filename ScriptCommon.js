@@ -3290,20 +3290,36 @@ function callFilterLiveSearchList(
   clearBtnCtrlId,
   ulListId,
   callback,
+  options = {},
 ) {
   const inputCtrl = document.getElementById(inputCtrlId);
   const ulList = document.getElementById(ulListId);
   const clearBtn = document.getElementById(clearBtnCtrlId);
   const input = inputCtrl.value.toLowerCase();
   const items = ulList.getElementsByTagName("li");
+  const selectedValues = options.selectedValues;
   let hasVisibleItems = false;
 
   for (const item of items) {
-    const liveSearchValue = item.textContent.toLowerCase();
+    const itemText = item.dataset.value || item.textContent;
+    const liveSearchValue = itemText.toLowerCase();
     if (liveSearchValue.includes(input)) {
       item.style.display = ""; // Show the item
       hasVisibleItems = true;
       item.onclick = function () {
+        if (options.multiSelect) {
+          if (selectedValues.has(itemText)) {
+            selectedValues.delete(itemText);
+          } else {
+            selectedValues.add(itemText);
+          }
+
+          item.querySelector("input[type='checkbox']").checked =
+            selectedValues.has(itemText);
+          options.onSelectionChange();
+          return;
+        }
+
         if (clearBtn) clearBtn.style.display = "block";
         callSetupLiveSearchClearableInput(
           inputCtrlId,
@@ -3321,8 +3337,13 @@ function callFilterLiveSearchList(
   }
 
   ulList.style.display = hasVisibleItems ? "block" : "none"; // Show/hide the list based on visible items
-  if (clearBtn) clearBtn.style.display = input ? "block" : "none";
-  callSetupLiveSearchClearableInput(inputCtrlId, clearBtnCtrlId, callback);
+  if (clearBtn) {
+    clearBtn.style.display =
+      input || (options.multiSelect && selectedValues.size) ? "block" : "none";
+  }
+  if (!options.multiSelect) {
+    callSetupLiveSearchClearableInput(inputCtrlId, clearBtnCtrlId, callback);
+  }
 }
 
 function callHideLiveSearchOnClick(inputCtrlId, clearBtnCtrlId, ulListId) {
@@ -3364,11 +3385,77 @@ function callSetupLiveSearchClearableInput(
   });
 }
 
-function setupLiveSearch(inputCtrlId, clearBtnCtrlId, ulListId, callback) {
+function setupLiveSearch(
+  inputCtrlId,
+  clearBtnCtrlId,
+  ulListId,
+  callback,
+  options = {},
+) {
   const inputCtrl = document.getElementById(inputCtrlId);
   const ulList = document.getElementById(ulListId);
+  const clearBtn = document.getElementById(clearBtnCtrlId);
+  const multiSelectState = options.multiSelect
+    ? {
+        multiSelect: true,
+        selectedValues: new Set(),
+        callback,
+        onSelectionChange: () => {
+          const selectedNames = Array.from(multiSelectState.selectedValues);
+          const selectedContainer = ulList.parentElement.querySelector(
+            ".liveSearchSelectedItems",
+          );
+          selectedContainer.replaceChildren();
+
+          selectedNames.forEach((name) => {
+            const selectedItem = document.createElement("span");
+            selectedItem.className = "liveSearchSelectedItem";
+            selectedItem.textContent = name;
+            selectedContainer.appendChild(selectedItem);
+          });
+
+          clearBtn.style.display =
+            inputCtrl.value || selectedNames.length ? "block" : "none";
+          if (multiSelectState.callback) {
+            multiSelectState.callback(selectedNames);
+          }
+        },
+      }
+    : null;
 
   let activeIndex = -1;
+
+  if (multiSelectState) {
+    if (ulList._liveSearchMultiSelectState) {
+      const existingState = ulList._liveSearchMultiSelectState;
+      existingState.callback = callback;
+      existingState.selectedValues.clear();
+      existingState.onSelectionChange();
+      return;
+    }
+
+    let selectedContainer = ulList.parentElement.querySelector(
+      ".liveSearchSelectedItems",
+    );
+    if (!selectedContainer) {
+      selectedContainer = document.createElement("div");
+      selectedContainer.className = "liveSearchSelectedItems";
+      selectedContainer.setAttribute("aria-live", "polite");
+      ulList.parentElement.insertBefore(selectedContainer, ulList);
+    }
+
+    ulList._liveSearchMultiSelectState = multiSelectState;
+    clearBtn.addEventListener("click", function () {
+      inputCtrl.value = "";
+      multiSelectState.selectedValues.clear();
+      ulList.querySelectorAll("input[type='checkbox']").forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+      ulList.style.display = "none";
+      multiSelectState.onSelectionChange();
+      inputCtrl.focus();
+    });
+  }
 
   inputCtrl.addEventListener("keyup", function (event) {
     if (
@@ -3388,6 +3475,7 @@ function setupLiveSearch(inputCtrlId, clearBtnCtrlId, ulListId, callback) {
       function (selectedText) {
         if (callback) callback(selectedText);
       },
+      multiSelectState || {},
     );
   });
 
@@ -3456,10 +3544,24 @@ function setupLiveSearch(inputCtrlId, clearBtnCtrlId, ulListId, callback) {
       function (selectedText) {
         if (callback) callback(selectedText);
       },
+      multiSelectState || {},
     );
   });
 
   callHideLiveSearchOnClick(inputCtrlId, clearBtnCtrlId, ulListId);
+}
+
+function clearLiveSearchMultiSelection(ulListId) {
+  const ulList = document.getElementById(ulListId);
+  const state = ulList?._liveSearchMultiSelectState;
+  if (!state) return;
+
+  state.selectedValues.clear();
+  ulList.querySelectorAll("input[type='checkbox']").forEach((checkbox) => {
+    checkbox.checked = false;
+  });
+  ulList.style.display = "none";
+  state.onSelectionChange();
 }
 
 function initializedLiveSearchControl(
@@ -3467,6 +3569,7 @@ function initializedLiveSearchControl(
   clearBtnCtrlId,
   ulListId,
   responseArray,
+  options = {},
 ) {
   const inputCtrl = document.getElementById(inputCtrlId);
   const ulList = document.getElementById(ulListId);
@@ -3474,12 +3577,19 @@ function initializedLiveSearchControl(
   ulList.innerHTML = "";
   responseArray?.forEach((item) => {
     const li = document.createElement("li");
-    li.textContent = item;
-    li.onclick = () => {
-      inputCtrl.value = item;
-      ulList.style.display = "none";
-      callSetupLiveSearchClearableInput(inputCtrlId, clearBtnCtrlId, callback);
-    };
+    li.dataset.value = item;
+    if (options.multiSelect) {
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.tabIndex = -1;
+      checkbox.setAttribute("aria-label", `Select ${item}`);
+
+      const label = document.createElement("span");
+      label.textContent = item;
+      li.append(checkbox, label);
+    } else {
+      li.textContent = item;
+    }
     ulList.appendChild(li);
   });
 }

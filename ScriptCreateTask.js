@@ -259,16 +259,18 @@ function populateCreateTaskData(response) {
     "stdBehavInputClrBtn",
     "stdBehavInputULList",
     function (selectedText) {
+      
       selectedBehavStdName = selectedText;
       const taskOwner = document.getElementById("behaviouralTaskOwner");
-      if (selectedBehavStdName) {
+      if (selectedBehavStdName.length) {
         taskOwner.value = "";
-        const owner = SF_MAP[selectedBehavStdName];
+        const owner = "NA" //SF_MAP[selectedBehavStdName[0]]; // For Behavioural Issues, the owner is always "Disciplinary Team"
         taskOwner.value = owner === "NA" ? "Disciplinary Team" : owner;
       } else {
         taskOwner.value = "";
       }
     },
+    { multiSelect: true },
   );
 
   initializedLiveSearchControl(
@@ -276,6 +278,7 @@ function populateCreateTaskData(response) {
     "stdBehavInputClrBtn",
     "stdBehavInputULList",
     data,
+    { multiSelect: true },
   );
 
   //initialize live search for student care list.
@@ -286,7 +289,7 @@ function populateCreateTaskData(response) {
     function (selectedText) {
       selectedCareStdName = selectedText;
       const taskOwner = document.getElementById("stdCareTaskOwner");
-      if (selectedCareStdName) {
+      if (selectedCareStdName.length) {
         taskOwner.value = "";
         const owner = SF_MAP[selectedCareStdName];
         taskOwner.value = owner === "NA" ? "Disciplinary Team" : owner;
@@ -294,6 +297,7 @@ function populateCreateTaskData(response) {
         taskOwner.value = "";
       }
     },
+    { multiSelect: false },
   );
 
   initializedLiveSearchControl(
@@ -301,6 +305,7 @@ function populateCreateTaskData(response) {
     "stdCareInputClrBtn",
     "stdCareInputULList",
     data,
+    { multiSelect: false },
   );
 
   // Behavioural Issues is only available for Sewakarta
@@ -446,6 +451,10 @@ function populateCreateTaskData(response) {
 
       taskButtonsContainer.appendChild(button);
     });
+
+    if (serviceData.tasks.length === 1) {
+      taskButtonsContainer.querySelector(".task-btn").click();
+    }
   });
 
   SHOW_SPECIFIC_DIV("createTaskPopup");
@@ -461,15 +470,19 @@ function resetCreateTask() {
 
   // Reset Behavioural live search selection
   document.getElementById("stdBehavInput").value = "";
+  clearLiveSearchMultiSelection("stdBehavInputULList");
+  document.getElementById("stdBehavInputULList").style.display = "none";
   document.getElementById("stdBehavInputClrBtn").style.display = "none";
   document.getElementById("behaviouralTaskOwner").value = "";
-  selectedBehavStdName = "";
+  selectedBehavStdName = [];
 
   // Reset Student Care live search selection
   document.getElementById("stdCareInput").value = "";
+  clearLiveSearchMultiSelection("stdCareInputULList");
+  document.getElementById("stdCareInputULList").style.display = "none";
   document.getElementById("stdCareInputClrBtn").style.display = "none";
   document.getElementById("stdCareTaskOwner").value = "";
-  selectedCareStdName = "";
+  selectedCareStdName = [];
 
   // Reset description
   document.getElementById("taskDescription").value = "";
@@ -568,7 +581,7 @@ async function createNewTaskBtnClick() {
 
   // Behavioural Issues
   if (isBehavioural) {
-    if (!selectedBehavStdName) {
+    if (!selectedBehavStdName.length) {
       SHOW_ERROR_POPUP("Please select student");
       return;
     }
@@ -583,7 +596,7 @@ async function createNewTaskBtnClick() {
 
   // Student Care
   else if (isStudentCare) {
-    if (!selectedCareStdName) {
+    if (!selectedCareStdName.length) {
       SHOW_ERROR_POPUP("Please select student");
       return;
     }
@@ -672,8 +685,8 @@ async function createNewTaskBtnClick() {
     studentName:
       isBehavioural || isStudentCare
         ? isBehavioural
-          ? selectedBehavStdName
-          : selectedCareStdName
+          ? selectedBehavStdName.join(", ")
+          : selectedCareStdName.join(", ")
         : "",
 
     selectedFile64String: selectedFile64String ?? "",
