@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="StyleDynamicDropdown.css" />
     <link rel="stylesheet" href="StyleRefreshButton.css" />
     <link rel="stylesheet" href="StylesTaskList.css" />
+    <link rel="stylesheet" href="StyleBehaviorIssue.css" />
     <link rel="stylesheet" href="StylesTable.css" />
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
@@ -149,6 +150,15 @@
               onclick="showTaskListPopup()"
             >
               Task List
+            </button>
+
+            <button
+              class="behavIssue_menuButton"
+              id="behaviorIssueListBtn"
+              style="display: none"
+              onclick="showBehaviorIssueListPopup()"
+            >
+              Behavior Issue List
             </button>
 
             <button class="green" id="myTaskBtn" onclick="myTaskButtonClick()">
@@ -298,6 +308,7 @@
     <script src="ScriptCreateTask.js"></script>
     <script src="ScriptAdhocCreateTask.js"></script>
     <script src="ScriptTasklist.js"></script>
+    <script src="ScriptBehaviorIssue.js"></script>
     <script src="Script.js"></script>
     <script src="ScriptAttendance.js"></script>
   </body>

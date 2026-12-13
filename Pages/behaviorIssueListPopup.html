@@ -1,0 +1,225 @@
+<!doctype html>
+<div class="popup behavIssue_popup" id="behaviorIssueListPopup">
+  <div class="popup-content behavIssue_popupContent">
+    <div class="behavIssue_refreshBar">
+      <div class="behavIssue_title" id="behavIssue_title"></div>
+      <div class="behavIssue_refreshArea">
+        <button class="behavIssue_refreshButton" onclick="showBehaviorIssueListPopup()">
+          <span class="behavIssue_refreshText">Refresh</span>
+          <span class="behavIssue_refreshIcon">⟳</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="behavIssue_container">
+      <div class="behavIssue_filterSection">
+        <div class="behavIssue_filterBox">
+          <label for="behaviorIssue_dueDateFilter">Due Date</label>
+          <select id="behaviorIssue_dueDateFilter" onchange="behaviorIssue_applyFilters()">
+            <option value="All">All</option>
+            <option value="Overdue">Overdue</option>
+            <option value="Today">Today</option>
+            <option value="Tomorrow">Tomorrow</option>
+            <option value="Next2Days">In Next 2 Days</option>
+            <option value="NextWeek">Due In Next Week</option>
+            <option value="Later">Due Later</option>
+            <option value="NoDueDate">No Due Date</option>
+          </select>
+        </div>
+
+        <div class="behavIssue_filterBox">
+          <label for="behaviorIssue_statusFilter">Status</label>
+          <select id="behaviorIssue_statusFilter" onchange="behaviorIssue_applyFilters()"></select>
+        </div>
+
+        <div class="behavIssue_filterBox">
+          <label for="behaviorIssue_search">Search Task</label>
+          <input
+            id="behaviorIssue_search"
+            type="text"
+            placeholder="Search here..."
+            onkeyup="behaviorIssue_applyFilters()"
+          />
+        </div>
+
+        <div class="behavIssue_filterBox">
+          <label for="behaviorIssue_ownerFilter">Select Name</label>
+          <select id="behaviorIssue_ownerFilter" onchange="behaviorIssue_applyFilters()"></select>
+        </div>
+      </div>
+
+      <div class="behavIssue_list" id="behaviorIssue_taskList"></div>
+    </div>
+
+    <div class="behavIssue_footer">
+      <button class="behavIssue_backButton" onclick="backToMainScreenFromCreateTask()">Back</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup behavIssue_popup" id="behaviorIssueUpdateOwnerPopup">
+  <div class="popup-content behavIssue_popupContent behavIssue_updateOwnerContent">
+    <div class="behavIssue_updateHeader">
+      <h2>Update Behavior Issue Owner</h2>
+      <button
+        type="button"
+        class="behavIssue_closeModal"
+        aria-label="Close"
+        onclick="behaviorIssue_closeOwnerUpdate()"
+      >&times;</button>
+    </div>
+
+    <div class="behavIssue_updateBody">
+      <div class="behavIssue_taskSummary">
+        <div class="behavIssue_summaryRow">
+          <strong>Task</strong>
+          <span id="behavIssue_updateTask"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Category</strong>
+          <span id="behavIssue_updateCategory"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Previous Due Date</strong>
+          <span id="behavIssue_previousDueDate"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Current Owner</strong>
+          <span id="behavIssue_currentOwner"></span>
+        </div>
+      </div>
+
+      <div class="behavIssue_updateField">
+        <label for="behavIssue_updatedOwnerInput">Updated Owner</label>
+        <div class="behavIssue_ownerSearch">
+          <input
+            type="text"
+            id="behavIssue_updatedOwnerInput"
+            autocomplete="off"
+            placeholder="Search and select owner..."
+          />
+          <button
+            type="button"
+            id="behavIssue_updatedOwnerClear"
+            class="behavIssue_ownerClear"
+            aria-label="Clear selected owner"
+          >&times;</button>
+          <ul
+            id="behavIssue_updatedOwnerResults"
+            class="behavIssue_ownerResults"
+          ></ul>
+        </div>
+      </div>
+
+      <div class="behavIssue_updateField">
+        <label for="behavIssue_updatedDueDate">Updated New Due Date</label>
+        <input type="date" id="behavIssue_updatedDueDate" />
+      </div>
+
+      <div
+        class="behavIssue_payloadPreview"
+        id="behavIssue_payloadPreview"
+        hidden
+      >
+        <div class="behavIssue_payloadNotice">
+          Payload prepared only. API is not connected; no changes have been submitted.
+        </div>
+        <pre id="behavIssue_payloadJson"></pre>
+      </div>
+    </div>
+
+    <div class="behavIssue_updateActions">
+      <button
+        type="button"
+        class="behavIssue_button behavIssue_cancelButton"
+        onclick="behaviorIssue_closeOwnerUpdate()"
+      >Cancel</button>
+      <button
+        type="button"
+        class="behavIssue_button behavIssue_prepareButton"
+        onclick="behaviorIssue_prepareOwnerUpdate()"
+      >Process</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup behavIssue_popup" id="behaviorIssueIncidentPopup">
+  <div class="popup-content behavIssue_popupContent behavIssue_incidentContent">
+    <div class="behavIssue_updateHeader">
+      <h2>Raise Behavior Incident</h2>
+      <button
+        type="button"
+        class="behavIssue_closeModal"
+        aria-label="Close"
+        onclick="behaviorIssue_closeIncident()"
+      >&times;</button>
+    </div>
+
+    <div class="behavIssue_updateBody">
+      <div class="behavIssue_taskSummary">
+        <div class="behavIssue_summaryRow">
+          <strong>Student Name</strong>
+          <span id="behavIssue_incidentStudent"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Task</strong>
+          <span id="behavIssue_incidentTask"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Created Date</strong>
+          <span id="behavIssue_incidentCreatedDate"></span>
+        </div>
+        <div class="behavIssue_summaryRow">
+          <strong>Handle by</strong>
+          <span id="behavIssue_incidentHandler"></span>
+        </div>
+      </div>
+
+      <fieldset class="behavIssue_incidentTypes">
+        <legend>Select incident type(s)</legend>
+        <label class="behavIssue_incidentOption">
+          <input class="behavIssue_incidentCheckbox" type="checkbox" value="Mocking, insulting or showing disrespect towards teachers." />
+          <span>Mocking, insulting or showing disrespect towards teachers.</span>
+        </label>
+        <label class="behavIssue_incidentOption">
+          <input class="behavIssue_incidentCheckbox" type="checkbox" value="Disrupting classroom activities." />
+          <span>Disrupting classroom activities.</span>
+        </label>
+        <label class="behavIssue_incidentOption">
+          <input class="behavIssue_incidentCheckbox" type="checkbox" value="Using disrespectful or inappropriate language." />
+          <span>Using disrespectful or inappropriate language.</span>
+        </label>
+        <label class="behavIssue_incidentOption">
+          <input class="behavIssue_incidentCheckbox" type="checkbox" value="Fighting, pushing, hitting or physically hurting others." />
+          <span>Fighting, pushing, hitting or physically hurting others.</span>
+        </label>
+        <label class="behavIssue_incidentOption">
+          <input class="behavIssue_incidentCheckbox" type="checkbox" value="Violating school or hostel rules." />
+          <span>Violating school or hostel rules.</span>
+        </label>
+      </fieldset>
+
+      <div class="behavIssue_updateField">
+        <label for="behavIssue_incidentComment">Comment</label>
+        <textarea
+          id="behavIssue_incidentComment"
+          rows="4"
+          placeholder="Add a comment..."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="behavIssue_updateActions">
+      <button
+        type="button"
+        class="behavIssue_button behavIssue_cancelButton"
+        onclick="behaviorIssue_closeIncident()"
+      >Cancel</button>
+      <button
+        type="button"
+        class="behavIssue_button behavIssue_incidentButton"
+        onclick="behaviorIssue_submitIncident()"
+      >Raise Incident</button>
+    </div>
+  </div>
+</div>

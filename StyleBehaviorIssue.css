@@ -1,0 +1,963 @@
+#behaviorIssueListBtn.behavIssue_menuButton {
+  background-color: #6a0dad;
+  color: #fff;
+}
+
+#behaviorIssueListBtn.behavIssue_menuButton:hover {
+  background-color: #570b91;
+}
+
+#behaviorIssueListPopup .behavIssue_popupContent {
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, 1100px);
+  max-width: 1100px;
+  height: min(94vh, 900px);
+  height: min(94dvh, 900px);
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+  box-sizing: border-box;
+  padding: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: #e7c9a5;
+}
+
+#behaviorIssueListPopup .behavIssue_refreshBar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#behaviorIssueListPopup .behavIssue_title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #6a0dad;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#behaviorIssueListPopup .behavIssue_refreshArea {
+  flex: 0 0 auto;
+}
+
+#behaviorIssueListPopup .behavIssue_refreshButton {
+  display: flex;
+  align-items: stretch;
+  min-height: 42px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #5a5a63;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+#behaviorIssueListPopup .behavIssue_refreshText {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#behaviorIssueListPopup .behavIssue_refreshIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  background: #e76f2c;
+  font-size: 19px;
+}
+
+#behaviorIssueListPopup .behavIssue_container {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#behaviorIssueListPopup .behavIssue_filterSection {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px 12px;
+  margin-bottom: 10px;
+}
+
+#behaviorIssueListPopup .behavIssue_filterBox {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#behaviorIssueListPopup .behavIssue_filterBox label {
+  color: #231b14;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#behaviorIssueListPopup .behavIssue_filterBox select,
+#behaviorIssueListPopup .behavIssue_filterBox input {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #c9b9a7;
+  border-radius: 8px;
+  background: #fff8f1;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+}
+
+#behaviorIssueListPopup .behavIssue_list {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 6px 6px 2px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+#behaviorIssueListPopup .behavIssue_card {
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-left: 6px solid #7b00b4;
+  border-radius: 13px;
+  background: #f6efe8;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+}
+
+#behaviorIssueListPopup .behavIssue_cardHeader {
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+#behaviorIssueListPopup .behavIssue_cardHeader:hover {
+  background: rgba(123, 0, 180, 0.045);
+}
+
+#behaviorIssueListPopup .behavIssue_cardTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 8px;
+}
+
+#behaviorIssueListPopup .behavIssue_titleArea {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+#behaviorIssueListPopup .behavIssue_cardNumber {
+  color: #6b21a8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+#behaviorIssueListPopup .behavIssue_description {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: #252525;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+#behaviorIssueListPopup .behavIssue_metadata {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+#behaviorIssueListPopup .behavIssue_status,
+#behaviorIssueListPopup .behavIssue_owner,
+#behaviorIssueListPopup .behavIssue_dueDate {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 23px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#behaviorIssueListPopup .behavIssue_owner {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  max-width: 38%;
+  overflow: hidden;
+  background: #f0e2f5;
+  color: #5b2475;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#behaviorIssueListPopup .behavIssue_status {
+  color: #fff;
+}
+
+#behaviorIssueListPopup .behavIssue_statusOpen {
+  background: #f39c12;
+}
+
+#behaviorIssueListPopup .behavIssue_statusInReview {
+  background: #27ae60;
+}
+
+#behaviorIssueListPopup .behavIssue_statusProgress {
+  background: #3498db;
+}
+
+#behaviorIssueListPopup .behavIssue_statusExtension {
+  background: #8e44ad;
+}
+
+#behaviorIssueListPopup .behavIssue_statusIncident {
+  background: #c62828;
+}
+
+#behaviorIssueListPopup .behavIssue_dueDate {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#behaviorIssueListPopup .behavIssue_dueOverdue {
+  background: #f8d7da;
+  color: #b42318;
+}
+
+#behaviorIssueListPopup .behavIssue_dueToday {
+  background: #fff3cd;
+  color: #856404;
+}
+
+#behaviorIssueListPopup .behavIssue_dueTomorrow {
+  background: #ffe0b2;
+  color: #9a5b00;
+}
+
+#behaviorIssueListPopup .behavIssue_dueUpcoming {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+#behaviorIssueListPopup .behavIssue_dueNone {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+#behaviorIssueListPopup .behavIssue_arrow {
+  justify-self: end;
+  color: #28212d;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+#behaviorIssueListPopup .behavIssue_active {
+  background: #f0e2e8;
+  box-shadow: 0 4px 12px rgba(123, 0, 180, 0.16);
+}
+
+#behaviorIssueListPopup .behavIssue_active .behavIssue_arrow {
+  transform: rotate(90deg);
+  color: #7b00b4;
+}
+
+#behaviorIssueListPopup .behavIssue_active .behavIssue_description {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+#behaviorIssueListPopup .behavIssue_details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+#behaviorIssueListPopup .behavIssue_active .behavIssue_details {
+  max-height: 1400px;
+}
+
+#behaviorIssueListPopup .behavIssue_detailsInner {
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgba(123, 0, 180, 0.12);
+}
+
+#behaviorIssueListPopup .behavIssue_detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#behaviorIssueListPopup .behavIssue_detailBox {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #fff;
+}
+
+#behaviorIssueListPopup .behavIssue_detailTitle {
+  margin-bottom: 3px;
+  color: #777;
+  font-size: 11px;
+}
+
+#behaviorIssueListPopup .behavIssue_detailValue {
+  color: #282828;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#behaviorIssueListPopup .behavIssue_commentLabel {
+  display: block;
+  margin: 8px 0 5px;
+  color: #222;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#behaviorIssueListPopup .behavIssue_commentBox {
+  width: 100%;
+  min-height: 65px;
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #d5c9bd;
+  border-radius: 8px;
+  background: #fff8f1;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+#behaviorIssueListPopup .behavIssue_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+#behaviorIssueListPopup .behavIssue_button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#behaviorIssueListPopup .behavIssue_button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+#behaviorIssueListPopup .behavIssue_viewButton {
+  background: #5b00d6;
+}
+
+#behaviorIssueListPopup .behavIssue_editButton {
+  background: #e58b00;
+}
+
+#behaviorIssueListPopup .behavIssue_closeButton {
+  background: #43a047;
+}
+
+#behaviorIssueListPopup .behavIssue_incidentButton {
+  background: #c62828;
+}
+
+#behaviorIssueListPopup .behavIssue_emptyState {
+  padding: 22px 14px;
+  border: 1px dashed #c9ab8a;
+  border-radius: 12px;
+  background: #f6efe8;
+  color: #5a3e1b;
+  font-size: 14px;
+  text-align: center;
+}
+
+#behaviorIssueListPopup .behavIssue_footer {
+  flex: 0 0 auto;
+  margin-top: 9px;
+}
+
+#behaviorIssueListPopup .behavIssue_backButton {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #d93025;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateOwnerContent {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 620px);
+  max-width: 620px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 14px;
+  overflow: hidden;
+  background: #f8d8ad;
+  text-align: left;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateHeader {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 8px 48px 8px 14px;
+  border-radius: 8px;
+  background: #5964a3;
+  color: #fff;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateHeader h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_closeModal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_closeModal:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateBody {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_taskSummary {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 13px;
+  border: 1px solid #e1cdb5;
+  border-radius: 9px;
+  background: #fff7ee;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_summaryRow {
+  display: grid;
+  grid-template-columns: minmax(115px, 30%) minmax(0, 1fr);
+  gap: 10px;
+  color: #222;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_summaryRow strong {
+  font-weight: 700;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_summaryRow span {
+  overflow-wrap: anywhere;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateField {
+  margin-top: 12px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateField > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateField > input,
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerSearch > input {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #c8c8c8;
+  border-radius: 8px;
+  background: #fff8f1;
+  color: #222;
+  font: inherit;
+  font-size: 14px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerSearch {
+  position: relative;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerSearch > input {
+  padding-right: 42px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerClear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: none;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerResults {
+  position: absolute;
+  z-index: 10001;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
+  display: none;
+  max-height: 190px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #c8c8c8;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  list-style: none;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerResults li {
+  padding: 9px 11px;
+  border-bottom: 1px solid #eee;
+  color: #222;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_ownerResults li:hover {
+  background: #f0e2e8;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_payloadPreview {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #9ab6a0;
+  border-radius: 8px;
+  background: #f1f8f2;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_payloadNotice {
+  margin-bottom: 7px;
+  color: #315a38;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_payloadPreview pre {
+  max-height: 150px;
+  margin: 0;
+  overflow: auto;
+  color: #222;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateActions {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_updateActions .behavIssue_button {
+  min-height: 42px;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_cancelButton {
+  background: #f44336;
+}
+
+#behaviorIssueUpdateOwnerPopup .behavIssue_prepareButton {
+  background: #43a047;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_popupContent {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 760px);
+  max-width: 760px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 14px;
+  overflow: hidden;
+  background: #f8d8ad;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentContent,
+#behaviorIssueIncidentPopup .behavIssue_incidentContent * {
+  box-sizing: border-box;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateHeader {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 8px 48px 8px 14px;
+  border-radius: 8px;
+  background: #5964a3;
+  color: #fff;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateHeader h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_closeModal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_closeModal:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateBody {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_taskSummary {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 13px;
+  border: 1px solid #e1cdb5;
+  border-radius: 9px;
+  background: #fff7ee;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_summaryRow {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  color: #222;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_summaryRow strong {
+  font-weight: 700;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_summaryRow span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentTypes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d5c3ad;
+  border-radius: 9px;
+  background: #fff7ee;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentTypes legend {
+  position: relative;
+  top: 7px;
+  display: inline-block;
+  margin: 0;
+  padding: 0 5px;
+  background: #fff7ee;
+  color: #222;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #282828;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentCheckbox {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: #6a0dad;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateField {
+  margin-top: 12px;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateField > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateField > textarea {
+  width: 100%;
+  min-height: 96px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #c8c8c8;
+  border-radius: 8px;
+  background: #fff8f1;
+  color: #222;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateActions {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_updateActions .behavIssue_button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_cancelButton {
+  background: #f44336;
+}
+
+#behaviorIssueIncidentPopup .behavIssue_incidentButton {
+  background: #c62828;
+}
+
+@media (max-width: 700px) {
+  #behaviorIssueListPopup .behavIssue_popupContent {
+    width: calc(100vw - 16px);
+    height: calc(100vh - 12px);
+    height: calc(100dvh - 12px);
+    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
+    padding: 8px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_filterSection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 8px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_filterBox label {
+    font-size: 11px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_filterBox select,
+  #behaviorIssueListPopup .behavIssue_filterBox input {
+    min-height: 34px;
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_list {
+    gap: 7px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_card {
+    border-left-width: 5px;
+    border-radius: 11px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_cardHeader {
+    padding: 8px 9px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_description {
+    font-size: 14px;
+    -webkit-line-clamp: 2;
+  }
+
+  #behaviorIssueListPopup .behavIssue_metadata {
+    gap: 4px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_status,
+  #behaviorIssueListPopup .behavIssue_owner,
+  #behaviorIssueListPopup .behavIssue_dueDate {
+    min-height: 21px;
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_arrow {
+    font-size: 16px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_detailGrid {
+    gap: 6px;
+  }
+
+  #behaviorIssueListPopup .behavIssue_detailBox {
+    padding: 7px;
+  }
+
+  #behaviorIssueUpdateOwnerPopup .behavIssue_updateOwnerContent {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 10px;
+  }
+
+  #behaviorIssueUpdateOwnerPopup .behavIssue_summaryRow {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  #behaviorIssueUpdateOwnerPopup .behavIssue_updateActions {
+    grid-template-columns: 1fr;
+  }
+
+  #behaviorIssueIncidentPopup .behavIssue_popupContent {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 10px;
+  }
+
+  #behaviorIssueIncidentPopup .behavIssue_summaryRow {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  #behaviorIssueIncidentPopup .behavIssue_updateActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  #behaviorIssueListPopup .behavIssue_dueDate {
+    max-width: 45%;
+  }
+
+  #behaviorIssueListPopup .behavIssue_owner {
+    max-width: 32%;
+  }
+}
