@@ -41,11 +41,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 
 function checkTaskListAccess(response) {
-  if (response?.data?.loginType === "Sewakarta" && response?.data?.loginVia === "Password") {
-    document.getElementById("taskListBtn").style.display = "block";
-  } else {
-    document.getElementById("taskListBtn").style.display = "none";
-  }
+  const canAccessTaskLists =
+    response?.data?.loginType === "Sewakarta" &&
+    response?.data?.loginVia === "Password";
+  document.getElementById("taskListBtn").style.display = canAccessTaskLists
+    ? "block"
+    : "none";
+  document.getElementById("behaviorIssueListBtn").style.display =
+    canAccessTaskLists ? "block" : "none";
 }
 
 function updateTaskAssignmentVisibility() {}

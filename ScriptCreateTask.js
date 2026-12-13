@@ -643,7 +643,7 @@ async function createNewTaskBtnClick() {
 
   const updatedOwner =
     selectedOwner === "Disciplinary Team"
-      ? "Charu Chitra Sakhi Mataji"
+      ? "Pran Gopika Mataji"
       : selectedOwner;
 
   // --------------------------------------------------

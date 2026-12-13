@@ -104,6 +104,23 @@
   gap: 18px;
 }
 
+.taskList_summary {
+  margin: 0 0 12px;
+  color: #5a3e1b;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.taskList_emptyState {
+  padding: 24px 18px;
+  border: 1px dashed #c9ab8a;
+  border-radius: 12px;
+  background: #f6efe8;
+  color: #5a3e1b;
+  font-size: 15px;
+  text-align: center;
+}
+
 /* =========================================================
    CARD
 ========================================================= */
@@ -302,6 +319,14 @@
   gap: 8px;
 }
 
+.taskList_cardNumber {
+  color: #6b21a8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* =========================================================
    RIGHT SECTION
 ========================================================= */
@@ -402,6 +427,10 @@
   .taskList_category {
     font-size: 11px;
     padding: 3px 10px;
+  }
+
+  .taskList_cardNumber {
+    font-size: 10px;
   }
 
   .taskList_status {

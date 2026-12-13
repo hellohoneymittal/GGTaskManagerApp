@@ -5,6 +5,12 @@ function renderMenus(roleData) {
     roleData,
   );
 
+  SHOW_BUTTON_BY_ADMIN_ROLE(
+    "behaviorIssueListBtn",
+    "Behavioral Issues",
+    roleData,
+  );
+
   SHOW_SPECIFIC_DIV("menuPopup");
   const selectedName = (selectedUser?.loginType === "Sewakarta" && selectedUser?.loginVia === "Mobile") ? `${selectedUser?.name} (Login Via Mobile)` : selectedUser?.name;
   SET_USER_NAME_ON_SCREEN(selectedName);
@@ -33,6 +39,7 @@ async function INIT_POPUPS() {
     "createTaskPopup.html",
     "adhocCreateTaskPopup.html",
     "taskListPopup.html",
+    "behaviorIssueListPopup.html",
     "myTaskPopup.html",
   ];
 

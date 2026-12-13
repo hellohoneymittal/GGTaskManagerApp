@@ -475,19 +475,6 @@ async function showTaskListPopup() {
     sheetName: "Pending Actions",
   });
   taskList_allData = CONVERT_ROWS_TO_OBJECTS(response?.data);
-  debugger;
-  //taskList_data = [...taskList_allData];
-  taskList_data = taskList_allData.filter((task) => {
-  const status = task.status || "Pending";
-
-  return (
-    ((status === "Pending" || status === "In Progress") &&
-      task.actionOwnerName === selectedDevoteeName) ||
-    ((status === "In Review" || status === "Due Date Ext Req") &&
-      task.reviewerName === selectedDevoteeName)
-  );
-});
-
   PrepareTaskListData();
   console.log("taskList_data", taskList_data);
   taskList_bindFilters();
@@ -858,6 +845,9 @@ let extensionTask = null;
 let selectedExtensionOwner = "";
 let selectedExtensionReviewer = "";
 let isExtensionSearchInitialized = false;
+let extensionTaskData = null;
+let extensionReturnPopup = "taskListPopup";
+let extensionOnUpdated = null;
 
 function initializeExtensionSearchControls() {
   if (isExtensionSearchInitialized) return;
@@ -918,9 +908,13 @@ function getTaskDueDate(task) {
 
 // Open Popup
 
-function openExtensionPopup(taskId) {
-  debugger;
-  const task = taskList_data.find(
+function openExtensionPopup(
+  taskId,
+  tasks = taskList_data,
+  returnPopup = "taskListPopup",
+  onUpdated = null,
+) {
+  const task = tasks.find(
     (item) => String(item.taskId) === String(taskId),
   );
 
@@ -944,6 +938,9 @@ function openExtensionPopup(taskId) {
     actionOwnerName: task.actionOwnerName,
     reviewerName: task.reviewerName,
   };
+  extensionTaskData = tasks;
+  extensionReturnPopup = returnPopup;
+  extensionOnUpdated = onUpdated;
 
   initializeExtensionSearchControls();
 
@@ -1037,7 +1034,7 @@ function openExtensionPopup(taskId) {
 // Close Popup
 
 function closeExtensionPopup() {
-  SHOW_SPECIFIC_DIV("taskListPopup");
+  SHOW_SPECIFIC_DIV(extensionReturnPopup);
 }
 
 // Request Extension
@@ -1118,7 +1115,7 @@ async function requestExtension() {
   }
 
   // Update local task
-  const task = taskList_data.find(
+  const task = (extensionTaskData || taskList_data).find(
     (item) => String(item.taskId) === String(extensionTask.taskId),
   );
 
@@ -1134,6 +1131,10 @@ async function requestExtension() {
   }
 
   closeExtensionPopup();
+
+  if (extensionOnUpdated) {
+    extensionOnUpdated();
+  }
 
   SHOW_SUCCESS_POPUP("Due date extension request submitted successfully.");
 }
