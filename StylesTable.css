@@ -1,219 +1,141 @@
+/* ---------- Tables ---------- */
 .collection-table-h2 {
-  margin-top: 20px !important;
-  margin-bottom: 0px !important;
+  margin: 24px 0 0;
+  font-size: 1.15rem;
 }
 
 .collection-table-container {
-  overflow: auto;
   max-width: 100%;
-  margin-bottom: 1rem;
+  margin: 12px 0 0;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
-/* Webkit Scrollbar (Chrome, Safari, Edge) */
-.collection-table-container::-webkit-scrollbar {
-  width: 10px; /* Width of the scrollbar */
-  height: 10px; /* Height for horizontal scrollbar */
+/* Empty tables: hide the frame until rows are rendered */
+.collection-table-container:has(tbody:empty) {
+  border-color: transparent;
 }
 
-.collection-table-container::-webkit-scrollbar-track {
-  background: #f1f8e9; /* Background of the scrollbar track */
-  border-radius: 10px;
+.scrollable-content-table {
+  max-height: 65vh;
 }
 
-.collection-table-container::-webkit-scrollbar-thumb {
-  background-color: #52609a; /* Color of the scrollbar handle */
-  border-radius: 10px;
-  border: 2px solid #f1f8e9; /* Adds some space around the thumb */
+table {
+  width: max-content;
+  min-width: 100%;
+  font-size: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-.collection-table-container::-webkit-scrollbar-thumb:hover {
-  background-color: #52609a; /* Darker color on hover */
+th {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--brand-700);
 }
 
-/* Firefox Scrollbar */
-.collection-table-container {
-  scrollbar-color: #52609a #f1f8e9; /* Thumb and track colors */
+/* pre-line: timetable and teacher cells carry line breaks from the sheet */
+td {
+  padding: 11px 14px;
+  white-space: pre-line;
+  text-align: left;
+  color: var(--ink-700);
+  border-top: 1px solid var(--line);
 }
 
-/* Optional: Style for horizontal scrollbar if needed */
-.collection-table-container::-webkit-scrollbar-horizontal {
-  height: 8px;
+tbody tr:nth-child(even) {
+  background-color: var(--surface-2);
 }
 
-/* Customize track and thumb for horizontal scrollbar */
-.collection-table-container::-webkit-scrollbar-track-horizontal {
-  background: #f1f8e9;
+tbody tr:hover {
+  background-color: var(--brand-50);
 }
 
-.collection-table-container::-webkit-scrollbar-thumb-horizontal {
-  background-color: #52609a;
-  border-radius: 10px;
-  border: 2px solid #f1f8e9;
-}
-
-.collection-table-SearchContainer {
-  position: relative;
-  display: inline-block;
-  width: 100%;
-}
-
-.collection-table-SearchContainer select {
-  position: relative;
+.table-header {
+  position: sticky;
+  top: 0;
   z-index: 1;
 }
 
-.popup .collection-table-SearchInput {
-  margin-bottom: 1px !important;
-}
-
-.popup .collection-table-SearchClearBtn {
-  width: 10% !important;
-  position: absolute !important;
-  right: -5px !important;
-  top: 44% !important;
-  transform: translateY(-50%) !important;
-  cursor: pointer !important;
-  font-size: 20px !important;
-  background: none !important;
-  border: none !important;
-  outline: none !important;
-  display: none;
-  color: red !important;
-  z-index: 9999 !important;
-}
-
-.popup .collection-table-SearchClearBtn:hover {
-  color: #333 !important;
-}
-
-.table-action-cell {
-  display: flex;
-  gap: 20px;
-  padding: 5px;
-}
-
-.table-action-btn img {
-  max-width: 100% !important;
-}
-
-.collection-table-RowCount {
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #52609a;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.table-action-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
-  filter: grayscale(100%);
-}
-
-.table-action-btn:disabled img {
-  opacity: 0.5;
-}
-
-.collection-table-container table {
-  width: 100%;
-  table-layout: fixed;
-}
-
-.collection-table-container table th,
-.collection-table-container table td {
-  white-space: pre-wrap !important;
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
-  vertical-align: top !important;
-  line-height: 1.4 !important;
-  padding: 8px 10px !important;
-  text-align: left !important;
-}
-
-/*new css added for table */
-.dynamic-table-search-container {
-  width: 100%;
-  margin-bottom: 12px;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.dynamic-table-search-input {
-  width: 280px;
-  padding: 9px 12px;
-
-  border: 1px solid #ddd;
-  border-radius: 6px;
-
-  outline: none;
-  font-size: 14px;
-  box-sizing: border-box;
-}
-
-.dynamic-table-search-input:focus {
-  border-color: #52609a;
-  box-shadow: 0 0 0 2px rgba(82, 96, 154, 0.12);
-}
-
-/* =================================
-   SORTABLE HEADER
-================================= */
-
-#fmTable thead th.sortable-table-header {
+.sortable-table-header {
   cursor: pointer;
   user-select: none;
 }
 
-#fmTable thead th.sortable-table-header:hover {
-  background-color: #465284;
-}
-
-/* =================================
-   SORT INDICATORS
-================================= */
-
-#fmTable thead th.sort-asc::after {
-  content: " ▲";
+.sortable-table-header.sort-asc::after {
+  content: " \25B2";
   font-size: 10px;
 }
 
-#fmTable thead th.sort-desc::after {
-  content: " ▼";
+.sortable-table-header.sort-desc::after {
+  content: " \25BC";
   font-size: 10px;
 }
 
-/* =================================
-   ACTION HEADER
-================================= */
+.no-data-row td {
+  padding: 24px 14px;
+  text-align: center;
+  color: var(--ink-500);
+}
 
+/* ---------- Search and row count (scroll with the table, stay in view) ---------- */
+/* left matches the side margin, or scrolling pulls these against the border */
+.collection-table-SearchContainer {
+  position: sticky;
+  left: 8px;
+  margin: 8px 8px 0;
+}
+
+.collection-table-SearchInput {
+  padding-right: 44px;
+}
+
+.popup .collection-table-SearchClearBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  color: var(--ink-500);
+  background: none;
+  border: 0;
+}
+
+.collection-table-RowCount {
+  position: sticky;
+  left: 8px;
+  margin: 0 8px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+/* ---------- Row actions ---------- */
 .table-action-header {
-  text-align: center !important;
+  text-align: center;
 }
 
-/* =================================
-   ACTION BUTTON
-================================= */
+.table-action-cell {
+  white-space: nowrap;
+}
 
 .table-action-btn {
-  border: none;
-  background: transparent;
-
-  cursor: pointer;
-
-  padding: 4px;
-  margin: 0 3px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: transform 0.15s ease;
-}
-
-.table-action-btn:hover {
-  transform: scale(1.08);
+  width: auto;
+  min-height: 32px;
+  margin: 0 4px 0 0;
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 999px;
 }
 
 .table-action-btn img {
@@ -221,39 +143,333 @@
   height: 22px;
   object-fit: contain;
 }
-/*End css for table*/
 
-.table-header {
-  position: sticky;
-  top: 0;
-  z-index: 1; /* Ensure the header stays on top of the table rows */
+/* ---------- Detail grids (student details, teachers, timetable, tickets) ---------- */
+/* Fit the card and wrap on narrow screens; only scroll if the columns truly
+   cannot fit, as in a full timetable */
+#verificationGridPopup table,
+#existingFeedbackPopup table {
+  width: 100%;
 }
 
-/*Specific to this table format*/
-/* Status */
-.my-Task-table-container table th:nth-child(1),
-.my-Task-table-container table td:nth-child(1) {
-  width: 80px !important;
-  min-width: 80px !important;
+/* !important: populateActionGrid centres headers inline, which split them
+   from their left-aligned cells */
+#verificationGridPopup th,
+#existingFeedbackPopup th {
+  white-space: normal;
+  text-align: left !important;
+  vertical-align: middle;
 }
 
-/* Date */
-.my-Task-table-container table th:nth-child(2),
-.my-Task-table-container table td:nth-child(2) {
-  width: 100px !important;
-  min-width: 100px !important;
+#verificationGridPopup td,
+#existingFeedbackPopup td {
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
 }
 
-/* Action Description */
-.my-Task-table-container table th:nth-child(3),
-.my-Task-table-container table td:nth-child(3) {
-  width: 250px !important;
-  min-width: 250px !important;
+/* First column names the row */
+#verificationGridPopup td:first-child,
+#existingFeedbackPopup td:first-child {
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
-/* Comment */
-.my-Task-table-container table th:nth-child(4),
-.my-Task-table-container table td:nth-child(4) {
-  width: 200px !important;
-  min-width: 200px !important;
+/* !important: the grid builders set a 10px top margin inline */
+#verificationGridPopup .heading[hidden] + .heading {
+  margin-top: 0 !important;
+}
+
+@media (min-width: 641px) {
+  #verificationGridPopup .popup-content,
+  #existingFeedbackPopup .popup-content {
+    padding: 24px;
+  }
+
+  #verificationGridPopup th,
+  #verificationGridPopup td,
+  #existingFeedbackPopup th,
+  #existingFeedbackPopup td {
+    padding: 14px 18px;
+  }
+
+  /* A lone Ok does not need the full width of a wide card */
+  #verificationGridPopup .button-row,
+  #existingFeedbackPopup .button-row {
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  #verificationGridPopup .button-row > button,
+  #existingFeedbackPopup .button-row > button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* ---------- Ticket description: clamped, tap to expand ---------- */
+.desc-container {
+  width: min(46vw, 320px);
+  white-space: normal;
+}
+
+.desc-text {
+  position: relative;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-height: 1.5;
+}
+
+.desc-text.expanded {
+  display: block;
+}
+
+.toggle-btn {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-btn.read-more {
+  color: var(--brand-700);
+}
+
+.toggle-btn.show-less {
+  color: var(--danger-700);
+}
+
+@media (max-width: 400px) {
+  .scrollable-content-table {
+    max-height: 55vh;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+  }
+}
+
+/* ---------- Status pill (fillDynamicTableRows: options.statusColumns) ---------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--saffron-800);
+  background: var(--saffron-100);
+  border-radius: 999px;
+}
+
+.status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status-pill--approved,
+.status-pill--verified,
+.status-pill--paid,
+.status-pill--received {
+  color: var(--leaf-700);
+  background: var(--leaf-50);
+}
+
+.status-pill--rejected,
+.status-pill--declined,
+.status-pill--failed {
+  color: var(--danger-700);
+  background: var(--danger-50);
+}
+
+/* File link as a small button */
+a.table-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--brand-700);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+a.table-file-link::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+a.table-file-link:hover {
+  background: var(--brand-100);
+  border-color: var(--brand-500);
+}
+
+/* ---------- Fee history (Past Records) ---------- */
+#fmTable td {
+  vertical-align: top;
+}
+
+#fmTable td[data-col="submitted-date"],
+#fmTable td[data-col="month"],
+#fmTable td[data-col="amount"] {
+  white-space: nowrap;
+}
+
+/* A record for several children lists them all; wrap rather than widen */
+#fmTable td[data-col="student-name"] {
+  min-width: 160px;
+  max-width: 220px;
+  white-space: normal;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+#fmTable td[data-col="amount"] {
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+#fmTable td[data-col="amount"]:not(:empty)::before {
+  content: "₹ ";
+}
+
+/* Long comments wrap instead of stretching the table */
+#fmTable td[data-col="comment"],
+#fmTable td[data-col="admin-comment"] {
+  min-width: 200px;
+  max-width: 280px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* Phones: every record becomes a card, no sideways scrolling */
+@media (max-width: 600px) {
+  #fmTable {
+    width: 100%;
+  }
+
+  #fmTable thead {
+    display: none;
+  }
+
+  #fmTable tbody,
+  #fmTable tr,
+  #fmTable td {
+    display: block;
+  }
+
+  #fmTable tbody {
+    padding: 0 8px 8px;
+  }
+
+  #fmTable tbody tr {
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  #fmTable tbody tr:hover {
+    background: var(--surface);
+  }
+
+  /* The page scrolls the cards; no scroll box inside it */
+  .collection-table-container:has(#fmTable) {
+    max-height: none;
+  }
+
+  /* [data-col] outranks the desktop column widths */
+  #fmTable td,
+  #fmTable td[data-col] {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    max-width: none;
+    min-width: 0;
+    padding: 8px 0;
+    border-top: 1px dashed var(--line);
+  }
+
+  #fmTable td:first-child {
+    border-top: 0;
+  }
+
+  #fmTable td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-500);
+  }
+
+  /* The label takes ::before here, so the rupee sign moves into it */
+  #fmTable td[data-col="amount"]:not(:empty)::before {
+    content: attr(data-label) " (₹)";
+  }
+
+  /* Empty fields and the hidden File URL cell take no room */
+  #fmTable td:empty,
+  #fmTable td[data-col="file-url"] {
+    display: none;
+  }
+
+  #fmTable td > * {
+    justify-self: start;
+  }
+
+  #fmTable .no-data-row td {
+    display: block;
+    padding: 24px 0;
+    text-align: center;
+    border: 0;
+  }
+
+  #fmTable .no-data-row td::before {
+    content: none;
+  }
+
+  #fmTable .no-data-row {
+    border: 0;
+  }
+}
+
+/* ---------- My Submitted Tasks: Status, Date, Action Description, Comment ---------- */
+@media (min-width: 601px) {
+  #fmTable td[data-col="status"],
+  #fmTable td[data-col="date"] {
+    white-space: nowrap;
+  }
+
+  #fmTable td[data-col="action-description"] {
+    min-width: 260px;
+    max-width: 380px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    color: var(--ink-900);
+  }
 }

@@ -2,10 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#1f2b47" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
     <title>GG Task Mngt App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="StylesCommon.css" />
     <link rel="stylesheet" href="SytlesSpecificShowTaskList.css" />
@@ -25,8 +35,82 @@
   </head>
   <body>
     <div class="primaryContainerDiv">
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="brand">
+            <span class="brand__logo" aria-hidden="true">
+              <img src="Assests/logo.png" alt="" />
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">Gaurang Gurukul</span>
+              <span class="brand__tag" id="headerBrandTag">Task Management</span>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="header-back"
+            id="headerBackBtn"
+            onclick="goBackFromHeader()"
+            aria-label="Back to Home"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+            <span class="header-back__label"><span class="header-back__extra">Back to </span>Home</span>
+          </button>
+
+          <div class="user-menu" id="headerUserMenu" hidden>
+            <button
+              type="button"
+              class="user-menu__trigger"
+              id="headerUserTrigger"
+              aria-label="Account menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="headerUserDropdown"
+              onclick="toggleHeaderUserMenu()"
+            >
+              <span class="user-menu__avatar" aria-hidden="true"></span>
+              <span class="user-menu__text">
+                <span class="user-menu__name" id="headerUserName"></span>
+                <span class="user-menu__role" id="headerUserRole"></span>
+              </span>
+              <svg class="user-menu__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+
+            <div class="user-menu__dropdown" id="headerUserDropdown">
+              <div class="user-menu__info">
+                <span class="user-menu__avatar" aria-hidden="true"></span>
+                <span class="user-menu__info-text">
+                  <span class="user-menu__info-name" id="headerUserInfoName"></span>
+                  <span class="user-menu__info-role" id="headerUserInfoRole"></span>
+                </span>
+              </div>
+              <button type="button" class="user-menu__logout" onclick="onLogoutClick()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
       <div id="loadingSpinner" style="display: none">
-        <div class="spinner"></div>
+        <!-- thin progress line along the top of the page -->
+        <span class="loader-topbar" aria-hidden="true"></span>
+        <div class="loader" role="status" aria-live="polite">
+          <div class="loader__ring" aria-hidden="true">
+            <span class="loader__logo">
+              <img src="Assests/logo.png" alt="" />
+            </span>
+          </div>
+          <p class="loader__text">
+            Please wait<span class="loader__dots" aria-hidden="true"
+              ><i></i><i></i><i></i
+            ></span>
+          </p>
+          <span class="loader__bar" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="infoPopup" id="successPopup">
         <div class="infoPopup-content">
@@ -99,19 +183,21 @@
 
       <div class="popup" style="display: flex" id="passwordPopup">
         <div class="popup-content scrollable-content">
-          <img
-            src="https://drive.google.com/thumbnail?id=15-SQ9oW0U2eX2vsWmyxvmhwu9Q1QgOZm&sz=w500"
-            alt="School Logo"
-          />
+          <img src="Assests/logo.png" alt="School Logo" />
 
           <h2>Gurukul Task Management App</h2>
 
-          <input
-            type="text"
-            id="passworTxtBox"
-            placeholder="Password or MobileNo"
-            required
-          />
+          <div class="field has-icon float">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            <input
+              type="text"
+              id="passworTxtBox"
+              placeholder=" "
+              autocomplete="off"
+              required
+            />
+            <label for="passworTxtBox" class="float-label">Password or Mobile No</label>
+          </div>
           <div class="button-row">
             <button
               class="red"
@@ -120,7 +206,7 @@
               Reset
             </button>
             <button class="green" id="submitPassBtn" onclick="submitPass()">
-              Submit
+              Login
             </button>
           </div>
         </div>
@@ -128,53 +214,57 @@
 
       <div class="popup" id="menuPopup">
         <div class="popup-content scrollable-content">
-          <img
-            src="https://drive.google.com/thumbnail?id=15-SQ9oW0U2eX2vsWmyxvmhwu9Q1QgOZm&sz=w500"
-            alt="School Logo"
-          />
-          <div class="flex">
-            <div class="user-info-block" style="display: none"></div>
+          <img src="Assests/logo.png" alt="School Logo" />
+          <h2>Gurukul Task Management App</h2>
+          <div class="user-info-block" style="display: none"></div>
 
-            <button
-              class="green"
-              id="createTaskBtn"
-              onclick="createTaskBtnClick()"
-            >
-              ＋ Create Task
-            </button>
+          <button class="quick-link" id="createTaskBtn" onclick="createTaskBtnClick()">
+            <span class="quick-link__icon quick-link__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></svg>
+            </span>
+            <span class="quick-link__name">Create Task</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
 
-            <button
-              class="green"
-              id="taskListBtn"
-              style="display: none"
-              onclick="showTaskListPopup()"
-            >
-              Task List
-            </button>
+          <button class="quick-link" id="taskListBtn" style="display: none" onclick="showTaskListPopup()">
+            <span class="quick-link__icon quick-link__icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8M13 12h8M13 18h8" /></svg>
+            </span>
+            <span class="quick-link__name">Task List</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
 
-            <button
-              class="behavIssue_menuButton"
-              id="behaviorIssueListBtn"
-              style="display: none"
-              onclick="showBehaviorIssueListPopup()"
-            >
-              Behavior Issue List
-            </button>
+          <button class="quick-link" id="behaviorIssueListBtn" style="display: none" onclick="showBehaviorIssueListPopup()">
+            <span class="quick-link__icon quick-link__icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><path d="M12 9v4M12 17h.01" /></svg>
+            </span>
+            <span class="quick-link__name">Behavior Issue List</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
 
-            <button class="green" id="myTaskBtn" onclick="myTaskButtonClick()">
-              My Submitted Tasks
-            </button>
+          <button class="quick-link" id="myTaskBtn" onclick="myTaskButtonClick()">
+            <span class="quick-link__icon quick-link__icon--leaf" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01" /></svg>
+            </span>
+            <span class="quick-link__name">My Submitted Tasks</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
 
-            <button
-              class="teal"
-              id="adhocCreateTaskBtn"
-              onclick="adhocInitializeCreateTask()"
-            >
-              ＋ Adhoc Create Task
-            </button>
+          <button class="quick-link" id="adhocCreateTaskBtn" onclick="adhocInitializeCreateTask()">
+            <span class="quick-link__icon quick-link__icon--gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+            </span>
+            <span class="quick-link__name">Adhoc Create Task</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
 
-            <button class="red" onclick="onLogoutClick()">Logout</button>
-          </div>
+          <button class="quick-link quick-link--danger" onclick="onLogoutClick()">
+            <span class="quick-link__icon quick-link__icon--red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+            </span>
+            <span class="quick-link__name">Logout</span>
+            <span class="quick-link__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          </button>
         </div>
       </div>
 
