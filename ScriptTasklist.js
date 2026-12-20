@@ -6,19 +6,7 @@ let taskList_data = [];
 // STATUS CLASS
 
 function taskList_getStatusClass(status) {
-  if (status === "Open") {
-    return "taskList_open";
-  }
-
-  if (status === "In Review") {
-    return "taskList_inreview";
-  }
-
-  if (status === "Due Date Ext Req") {
-    return "taskList_extension_requested";
-  }
-
-  return "taskList_progress";
+  return GET_STATUS_BADGE_CLASS(status);
 }
 
 function formatExtensionRequestedDate(value) {
@@ -97,6 +85,15 @@ function taskList_renderTasks(tasks = taskList_data) {
   const taskListContainer = document.getElementById("taskList_taskList");
 
   taskListContainer.innerHTML = "";
+
+  // same empty message as the Behavior Issue List
+  if (!tasks.length) {
+    taskListContainer.innerHTML = `
+      <div class="taskList_emptyState">
+        No tasks match the selected filters.
+      </div>
+    `;
+  }
 
   tasks.forEach((task) => {
     const dueDateInfo = getTaskDueDateInfo(task.dueDate);

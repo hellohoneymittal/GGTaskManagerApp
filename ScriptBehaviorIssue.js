@@ -280,11 +280,7 @@ function behaviorIssue_lineBreaks(value) {
 }
 
 function behaviorIssue_statusClass(status) {
-  if (status === "Open") return "behavIssue_statusOpen";
-  if (status === "In Review") return "behavIssue_statusInReview";
-  if (status === "Due Date Ext Req") return "behavIssue_statusExtension";
-  if (status === "Incident Raised") return "behavIssue_statusIncident";
-  return "behavIssue_statusProgress";
+  return GET_STATUS_BADGE_CLASS(status);
 }
 
 function behaviorIssue_dueDateInfo(value) {
