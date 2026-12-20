@@ -41,14 +41,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 
 function checkTaskListAccess(response) {
-  const canAccessTaskLists =
-    response?.data?.loginType === "Sewakarta" &&
-    response?.data?.loginVia === "Password";
-  document.getElementById("taskListBtn").style.display = canAccessTaskLists
+  const isSewakarta = response?.data?.loginType === "Sewakarta";
+  // Task List: every Sewakarta, whether they logged in by password or by
+  // mobile (same rule as applyTaskSectionVisibility in ScriptCreateTask.js)
+  document.getElementById("taskListBtn").style.display = isSewakarta
     ? "block"
     : "none";
+  // Behavior Issue List: unchanged. renderMenus() runs after this and sets it
+  // again from the user's "Behavioral Issues" role
+  const canAccessBehaviorList =
+    isSewakarta && response?.data?.loginVia === "Password";
   document.getElementById("behaviorIssueListBtn").style.display =
-    canAccessTaskLists ? "block" : "none";
+    canAccessBehaviorList ? "block" : "none";
 }
 
 function updateTaskAssignmentVisibility() {}
@@ -316,10 +320,122 @@ async function callAPISaveUserServiceData() {
 }
 
 async function onLogoutClick() {
+  closeHeaderUserMenu();
   await DB_CLEAR(INDEX_DB.dbName, INDEX_DB.storeName);
+  selectedUser = null;
+  selectedDevoteeName = null;
   document.getElementById("passworTxtBox").value = "";
   SHOW_SPECIFIC_DIV("passwordPopup");
 }
+
+// ---------- Header (same design as GGStudentsApp) ----------
+// Home shows the account menu; every other signed-in screen shows a Back
+// button instead and names the screen under the brand.
+const HOME_SCREEN = "menuPopup";
+const LOGGED_OUT_SCREENS = ["passwordPopup"];
+
+// Name shown in the header, and the screen's own back handler, so the header
+// Back runs the same cleanup (reset form, confirm before losing data) as the
+// screen's Back button. Handler names are looked up when clicked, because
+// they live in scripts loaded after this list is read.
+const HEADER_SCREENS = {
+  createTaskPopup: { name: "Create Task", back: "backToMainScreenFromCreateTask" },
+  adhocCreateTaskPopup: { name: "Adhoc Create Task", back: "adhocBackCreateTask" },
+  taskListPopup: { name: "Task List", back: "backToMainScreenFromCreateTask" },
+  myTaskContainer: { name: "My Submitted Tasks", back: "backToMainMenu" },
+  behaviorIssueListPopup: { name: "Behavior Issue List", back: "backToMainScreenFromCreateTask" },
+  // these go back to the list they were opened from, not Home
+  extensionPopup: { name: "Due Date Extension", back: "closeExtensionPopup", toList: true },
+  behaviorIssueUpdateOwnerPopup: { name: "Update Owner", back: "behaviorIssue_closeOwnerUpdate", toList: true },
+  behaviorIssueIncidentPopup: { name: "Raise Incident", back: "behaviorIssue_closeIncident", toList: true },
+};
+
+const HEADER_BACK_LABEL = {
+  home: '<span class="header-back__extra">Back to </span>Home',
+  list: "Back",
+};
+
+let currentHeaderScreen = null;
+
+function getHeaderUser() {
+  const name = selectedUser?.name || selectedDevoteeName || "";
+  let role = selectedUser?.loginType || "";
+  if (selectedUser?.loginVia === "Mobile") {
+    role = role ? `${role} · Mobile login` : "Mobile login";
+  }
+  return { name, role };
+}
+
+function updateHeader(screenId) {
+  currentHeaderScreen = screenId;
+  closeHeaderUserMenu();
+
+  const isLoggedOut = LOGGED_OUT_SCREENS.includes(screenId);
+  const isHome = screenId === HOME_SCREEN;
+  const { name, role } = getHeaderUser();
+
+  document.getElementById("headerUserMenu").hidden =
+    !isHome || isLoggedOut || !name;
+  document.getElementById("headerBackBtn").hidden = isHome || isLoggedOut;
+
+  document.getElementById("headerUserName").textContent = name;
+  document.getElementById("headerUserName").title = name;
+  document.getElementById("headerUserRole").textContent = role;
+  document.getElementById("headerUserInfoName").textContent = name;
+  document.getElementById("headerUserInfoRole").textContent = role;
+
+  const toList = !!HEADER_SCREENS[screenId]?.toList;
+  const backBtn = document.getElementById("headerBackBtn");
+  backBtn.querySelector(".header-back__label").innerHTML = toList
+    ? HEADER_BACK_LABEL.list
+    : HEADER_BACK_LABEL.home;
+  backBtn.setAttribute("aria-label", toList ? "Back" : "Back to Home");
+
+  const screenName = HEADER_SCREENS[screenId]?.name || "";
+  const brandTag = document.getElementById("headerBrandTag");
+  brandTag.textContent = screenName || "Task Management";
+  brandTag.title = screenName;
+}
+
+function goBackFromHeader() {
+  const handlerName = HEADER_SCREENS[currentHeaderScreen]?.back;
+  const handler = handlerName && window[handlerName];
+  if (typeof handler === "function") {
+    handler();
+  } else {
+    SHOW_SPECIFIC_DIV(HOME_SCREEN);
+  }
+}
+
+function closeHeaderUserMenu() {
+  document.getElementById("headerUserMenu").classList.remove("is-open");
+  document
+    .getElementById("headerUserTrigger")
+    .setAttribute("aria-expanded", "false");
+}
+
+function toggleHeaderUserMenu() {
+  const isOpen = document
+    .getElementById("headerUserMenu")
+    .classList.toggle("is-open");
+  document
+    .getElementById("headerUserTrigger")
+    .setAttribute("aria-expanded", String(isOpen));
+}
+
+document.addEventListener("click", function (event) {
+  if (!document.getElementById("headerUserMenu").contains(event.target)) {
+    closeHeaderUserMenu();
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  const menu = document.getElementById("headerUserMenu");
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    closeHeaderUserMenu();
+    document.getElementById("headerUserTrigger").focus();
+  }
+});
 
 function CREATE_ACCORDION_FROM_OBJECT(accordionContainerId, dataObject) {
   const now = new Date();

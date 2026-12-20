@@ -1,212 +1,231 @@
-/* =========================================================
-   TASK LIST MAIN
-========================================================= */
-
-.taskList_container * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-.taskList_body {
-  background: #ececec;
-  padding: 30px;
-}
+/* ==========================================================================
+   Task List: filters and task cards. Same tokens as StylesCommon.css.
+   Class names are built in ScriptTasklist.js (taskList_renderTasks).
+   ========================================================================== */
 
 .taskList_container {
-  max-width: 1200px;
-  margin: auto;
-  background: #e7c9a5;
-  border-radius: 18px;
-  padding: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  width: 100%;
 }
 
-/* =========================================================
-   TOP BAR
-========================================================= */
-
-.taskList_topBar {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
-.taskList_titleBox {
-  flex: 1;
-  background: linear-gradient(90deg, #7b00b4, #5b00d6);
-  color: white;
-  font-size: 30px;
-  font-weight: bold;
-  text-align: center;
-  padding: 14px;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-}
-
-.taskList_refreshBtn {
-  background: #5b5b68;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 0 30px;
-  cursor: pointer;
-  font-size: 18px;
-  font-weight: bold;
-  transition: 0.25s;
-}
-
-.taskList_refreshBtn:hover {
-  opacity: 0.9;
-}
-
-/* =========================================================
-   FILTER SECTION
-========================================================= */
-
+/* ---------- Filters ---------- */
 .taskList_filterSection {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .taskList_filterBox {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .taskList_filterBox label {
-  font-weight: bold;
-  font-size: 16px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-500);
 }
 
 .taskList_filterBox select,
 .taskList_filterBox input {
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #b9b9b9;
-  background: #f5efe8;
-  font-size: 15px;
-  outline: none;
+  min-height: 44px;
+  margin: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  /* 16px: iPhone / iPad Safari zoom the page into smaller fields */
+  font-size: 16px;
 }
 
-/* =========================================================
-   TASK LIST
-========================================================= */
-
+/* ---------- List ---------- */
 .taskList_taskList {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .taskList_summary {
-  margin: 0 0 12px;
-  color: #5a3e1b;
-  font-size: 15px;
-  font-weight: bold;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-500);
 }
 
 .taskList_emptyState {
-  padding: 24px 18px;
-  border: 1px dashed #c9ab8a;
-  border-radius: 12px;
-  background: #f6efe8;
-  color: #5a3e1b;
+  padding: 32px 18px;
   font-size: 15px;
+  font-weight: 500;
   text-align: center;
+  color: var(--ink-500);
+  background: var(--surface-2);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
 }
 
-/* =========================================================
-   CARD
-========================================================= */
-
+/* ---------- Card ---------- */
 .taskList_card {
-  background: #f6efe8;
-  border-radius: 16px;
   overflow: hidden;
-  border-left: 8px solid #7b00b4;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  transition: 0.25s;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand-500);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .taskList_card:hover {
-  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
-/* =========================================================
-   ACTIVE CARD
-========================================================= */
 .taskList_card.taskList_active {
-  border-left: 8px solid #7b00b4;
-  box-shadow: 0 6px 18px rgba(123, 0, 180, 0.18);
+  border-color: var(--brand-200);
+  border-left-color: var(--brand-700);
+  box-shadow: var(--shadow);
 }
-
-.taskList_card.taskList_active .taskList_cardHeader {
-  background: rgba(123, 0, 180, 0.08);
-}
-
-.taskList_card.taskList_active .taskList_title {
-  color: #222;
-}
-
-.taskList_card.taskList_active .taskList_category {
-  background: #7b00b4;
-  color: white;
-}
-
-.taskList_card.taskList_active .taskList_accordionIcon {
-  transform: rotate(90deg);
-  color: #7b00b4;
-}
-
-/* =========================================================
-   CARD HEADER
-========================================================= */
 
 .taskList_cardHeader {
-  padding: 10px;
+  position: relative;
+  padding: 14px 16px;
   cursor: pointer;
-  transition: 0.25s;
+  transition: background-color 0.2s ease;
 }
 
 .taskList_cardHeader:hover {
-  background: rgba(123, 0, 180, 0.05);
+  background: var(--surface-2);
 }
 
-.taskList_open {
-  background: #f39c12;
+.taskList_card.taskList_active .taskList_cardHeader {
+  background: var(--brand-50);
 }
 
-.taskList_inreview {
-  background: #27ae60;
+.taskList_cardTop {
+  display: block;
 }
 
-.taskList_progress {
-  background: #3498db;
+/* Title on its own line, then category, status and due date as chips.
+   The chevron is pinned to the top-right corner, so only the title leaves
+   room for it and the chips use the card's full width. */
+.taskList_title_div {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
-.taskList_extension_requested {
-  background: #8e44ad;
+.taskList_title {
+  flex: 1 1 100%;
+  margin-bottom: 2px;
+  padding-right: 40px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink-900);
+  overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   ACCORDION ICON
-========================================================= */
+.taskList_cardNumber {
+  flex: 1 1 100%;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+}
+
+.taskList_category,
+.taskList_status,
+.taskList_dueDate {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 999px;
+}
+
+/* Neutral, so the coloured status badge (StylesCommon.css) stands out */
+.taskList_category {
+  color: var(--ink-700);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+/* Due date chips */
+.taskList_due_overdue {
+  color: var(--danger-700);
+  background: var(--danger-50);
+  border: 1px solid var(--danger-100);
+}
+
+.taskList_due_today {
+  color: var(--saffron-800);
+  background: var(--saffron-50);
+  border: 1px solid var(--saffron-300);
+}
+
+.taskList_due_tomorrow {
+  color: var(--saffron-800);
+  background: var(--saffron-100);
+}
+
+.taskList_due_upcoming {
+  color: var(--info-700);
+  background: var(--info-50);
+  border: 1px solid var(--info-100);
+}
+
+.taskList_due_none {
+  color: var(--ink-500);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+/* The markup holds a ▶ character: hide it and draw the same round chevron
+   badge as the accordions in StylesCommon.css */
+.taskList_right {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+}
+
+.taskList_accordionIcon {
+  width: 30px;
+  height: 30px;
+  font-size: 0;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2367718a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    transform 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
 
 .taskList_card.taskList_active .taskList_accordionIcon {
-  transform: rotate(90deg);
-  color: white;
+  background-color: var(--brand-100);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a91' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  border-color: var(--brand-200);
+  transform: rotate(180deg);
 }
 
-/* =========================================================
-   ACCORDION CONTENT
-========================================================= */
-
+/* ---------- Card body (accordion) ---------- */
 .taskList_content {
   max-height: 0;
   overflow: hidden;
@@ -214,352 +233,206 @@
 }
 
 .taskList_card.taskList_active .taskList_content {
-  max-height: 700px;
+  max-height: 1400px;
+  border-top: 1px solid var(--line);
 }
 
 .taskList_contentInner {
-  padding: 0 18px 18px;
+  padding: 14px 16px 16px;
 }
-
-/* =========================================================
-   DETAILS GRID
-========================================================= */
 
 .taskList_details {
-  margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.taskList_detailBox {
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-}
-
-.taskList_detailTitle {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 4px;
-}
-
-.taskList_detailValue {
-  font-weight: bold;
-  color: #222;
-  word-break: break-word;
-  font-size: 13px;
-  text-align: left;
-}
-
-/* =========================================================
-   BUTTON ROW
-========================================================= */
-
-.taskList_buttonRow {
-  margin-top: 18px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.taskList_btn {
-  border: none;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.taskList_btn:hover {
-  transform: scale(1.03);
-}
-
-.taskList_viewBtn {
-  background: #5b00d6;
-  color: white;
-}
-
-.taskList_editBtn {
-  background: #ff9800;
-  color: white;
-}
-
-.taskList_closeBtn {
-  background: #43a047;
-  color: white;
-}
-
-/* =========================================================
-   CARD TOP
-========================================================= */
-
-.taskList_cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-/* =========================================================
-   LEFT SECTION
-========================================================= */
-
-.taskList_title_div {
-  width: 80%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 8px;
 }
 
-.taskList_cardNumber {
-  color: #6b21a8;
+.taskList_detailBox {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.taskList_detailTitle {
+  margin-bottom: 2px;
   font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-500);
 }
 
-/* =========================================================
-   RIGHT SECTION
-========================================================= */
-
-.taskList_right {
-  width: 20%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-/* =========================================================
-   TITLE
-========================================================= */
-
-.taskList_title {
-  font-size: 22px;
-  font-weight: bold;
-  color: #222;
-  line-height: 1.4;
+.taskList_detailValue {
+  font-size: 14px;
+  font-weight: 600;
   text-align: left;
-  word-break: break-word;
+  color: var(--ink-900);
+  overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   CATEGORY
-========================================================= */
-
-.taskList_category {
-  display: inline-block;
-  background: #7b00b4;
-  color: white;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 13px;
+.taskList_commentLabel {
+  margin-top: 14px;
 }
 
-/* =========================================================
-   STATUS
-========================================================= */
-
-.taskList_status {
-  padding: 8px 16px;
-  border-radius: 50px;
-  font-weight: bold;
-  color: white;
-  font-size: 13px;
-  text-align: center;
+.taskList_commentBox {
+  min-height: 80px;
+  margin-bottom: 4px;
 }
 
-/* =========================================================
-   ACCORDION ICON
-========================================================= */
-
-.taskList_accordionIcon {
-  font-size: 22px;
-  font-weight: bold;
-  transition: 0.3s;
+/* ---------- Card actions ---------- */
+.taskList_card .button-row {
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
+.taskList_card .button-row > button.taskList_btn {
+  flex: 1 1 150px;
+}
 
-@media (max-width: 700px) {
-  .taskList_taskList {
-    gap: 10px;
+button.taskList_btn {
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* View attachment / Due Date Ext Req: secondary */
+button.taskList_viewBtn {
+  color: var(--brand-800);
+  background: var(--brand-50);
+  border: 1.5px solid var(--brand-200);
+}
+
+button.taskList_viewBtn:not(:disabled):hover {
+  filter: none;
+  background: var(--brand-100);
+  border-color: var(--brand-500);
+}
+
+/* In Progress / Move Back / Reject: attention */
+button.taskList_editBtn {
+  color: var(--saffron-800);
+  background: var(--saffron-50);
+  border: 1.5px solid var(--saffron-300);
+}
+
+button.taskList_editBtn:not(:disabled):hover {
+  filter: none;
+  background: var(--saffron-100);
+  border-color: var(--saffron-500);
+}
+
+/* In Review / Close / Approve: primary */
+button.taskList_closeBtn {
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-600), var(--brand-700));
+  border-color: var(--brand-700);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 18px -8px rgba(47, 90, 145, 0.7);
+}
+
+button.taskList_closeBtn:not(:disabled):hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+button.taskList_btnDisabled,
+button.taskList_btnDisabled:hover {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(100%) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Back button under the list */
+.taskList_buttonRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.taskList_buttonRow > button {
+  margin-top: 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .taskList_filterSection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
   }
 
-  .taskList_card {
-    border-left-width: 5px;
-    border-radius: 12px;
+  /* Search first, across the full row; the four dropdowns then sit 2 x 2 */
+  .taskList_filterBox:has(#taskSearch) {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+
+  .taskList_filterBox {
+    min-width: 0;
+  }
+
+  /* long names: cut with … instead of under the arrow */
+  .taskList_filterBox select {
+    min-width: 0;
+    width: 100%;
+    padding-left: 12px;
+    padding-right: 34px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-position: right 10px center;
+    background-size: 16px;
+  }
+
+  .taskList_filterBox select,
+  .taskList_filterBox input {
+    min-height: 42px;
   }
 
   .taskList_cardHeader {
-    padding: 6px 8px;
-  }
-
-  .taskList_cardTop {
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .taskList_title_div {
-    width: 88%;
-    gap: 4px;
+    padding: 12px;
   }
 
   .taskList_right {
-    width: 12%;
+    top: 10px;
+    right: 10px;
   }
 
   .taskList_title {
+    padding-right: 36px;
     font-size: 15px;
-    line-height: 1.25;
   }
 
+  /* a long category is cut with … rather than pushing the chips apart */
   .taskList_category {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .taskList_category,
+  .taskList_status,
+  .taskList_dueDate {
     font-size: 11px;
-    padding: 3px 10px;
-  }
-
-  .taskList_cardNumber {
-    font-size: 10px;
-  }
-
-  .taskList_status {
-    font-size: 11px;
-    padding: 4px 10px;
-  }
-
-  .taskList_accordionIcon {
-    font-size: 16px;
-  }
-
-  .taskList_card.taskList_active .taskList_content {
-    max-height: 1000px;
+    padding: 3px 8px;
   }
 
   .taskList_contentInner {
-    padding: 0 12px 12px;
+    padding: 12px;
   }
 
   .taskList_details {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 6px;
   }
 
   .taskList_detailBox {
-    padding: 6px 10px;
-  }
-  .taskList_detailTitle {
-    font-size: 11px;
-    margin-bottom: 2px;
-  }
-
-  .taskList_commentBox {
-    min-height: 70px;
-    font-size: 13px;
-  }
-
-  .button-row,
-  .taskList_buttonRow {
-    margin-top: 10px;
-    gap: 8px;
-  }
-
-  .taskList_btn {
-    padding: 8px 12px;
-    font-size: 12px;
-    border-radius: 8px;
-  }
-}
-
-.taskList_btnDisabled {
-  opacity: 0.35 !important;
-  cursor: not-allowed !important;
-  filter: grayscale(100%);
-  pointer-events: auto; /* Tooltip ke liye */
-}
-
-.taskList_btnDisabled:hover {
-  opacity: 0.35 !important;
-}
-
-.taskList_dueDate {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 4px 9px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.taskList_due_overdue {
-  background: #f8d7da;
-  color: #b42318;
-}
-
-.taskList_due_today {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.taskList_due_tomorrow {
-  background: #ffe0b2;
-  color: #9a5b00;
-}
-
-.taskList_due_upcoming {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-
-.taskList_due_none {
-  background: #e5e7eb;
-  color: #6b7280;
-}
-
-/* =========================================================
-   TASK LIST SCROLL CONTAINER
-========================================================= */
-
-.popup-content.taskListScrolll {
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-gutter: stable;
-}
-
-.taskList_contentInner.taskListScrolll {
-  max-height: 60vh;
-  max-height: 60dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-gutter: stable;
-}
-
-@media (max-width: 700px) {
-  .popup-content.taskListScrolll {
-    width: calc(100vw - 20px);
-    max-height: calc(100vh - 16px);
-    max-height: calc(100dvh - 16px);
-  }
-
-  .taskList_contentInner.taskListScrolll {
-    max-height: 52vh;
-    max-height: 52dvh;
+    padding: 8px 10px;
   }
 }
