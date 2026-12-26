@@ -28,7 +28,7 @@ async function behaviorIssue_load() {
         ...task,
         status,
         canReview:
-          (["Pending", "In Progress"].includes(status) &&
+          (["Pending", "In Progress", "Incident Raised"].includes(status) &&
             behaviorIssue_normalizeName(task.actionOwnerName) === selectedName) ||
           (["In Review", "Due Date Ext Req"].includes(status) &&
             behaviorIssue_normalizeName(task.reviewerName) === selectedName),
@@ -583,7 +583,7 @@ async function behaviorIssue_prepareOwnerUpdate() {
     task.actionOwnerName = payload.actionOwnerName;
     task.dueDate = payload.dueDate;
     task.canReview =
-      (["Pending", "In Progress"].includes(task.status) &&
+      (["Pending", "In Progress", "Incident Raised"].includes(task.status) &&
         behaviorIssue_normalizeName(task.actionOwnerName) ===
           behaviorIssue_normalizeName(selectedDevoteeName)) ||
       (["In Review", "Due Date Ext Req"].includes(task.status) &&
@@ -637,7 +637,7 @@ async function behaviorIssue_updateStatus(taskId, newStatus) {
     task.remarks = comment;
   }
   task.canReview =
-    (["Pending", "In Progress"].includes(task.status) &&
+    (["Pending", "In Progress", "Incident Raised"].includes(task.status) &&
       behaviorIssue_normalizeName(task.actionOwnerName) === behaviorIssue_normalizeName(selectedDevoteeName)) ||
     (task.status === "In Review" &&
       behaviorIssue_normalizeName(task.reviewerName) === behaviorIssue_normalizeName(selectedDevoteeName));
