@@ -107,8 +107,8 @@ function taskList_renderTasks(tasks = taskList_data) {
     ).trim();
     const canRequestExtension =
       ["Pending", "In Progress"].includes(task.status) &&
-      task.actionOwnerName === selectedDevoteeName &&
-      extensionStatusKey !== "pending";
+      taskList_normalizeName(task.actionOwnerName) ===
+        taskList_normalizeName(selectedDevoteeName);
     const canReviewExtension =
       extensionStatusKey === "pending" &&
       task.reviewerName === selectedDevoteeName;
