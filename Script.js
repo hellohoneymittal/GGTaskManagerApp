@@ -383,6 +383,12 @@ function updateHeader(screenId) {
   document.getElementById("headerUserRole").textContent = role;
   document.getElementById("headerUserInfoName").textContent = name;
   document.getElementById("headerUserInfoRole").textContent = role;
+  const initial = name.trim().charAt(0).toUpperCase();
+  document
+    .querySelectorAll("#headerUserMenu .user-menu__avatar")
+    .forEach((avatar) => {
+      avatar.textContent = initial;
+    });
 
   const toList = !!HEADER_SCREENS[screenId]?.toList;
   const backBtn = document.getElementById("headerBackBtn");
