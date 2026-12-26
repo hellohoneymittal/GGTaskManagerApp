@@ -391,55 +391,6 @@ button.user-menu__logout:hover svg {
   transform: translateX(3px);
 }
 
-/* ---------- Header back button, shown inside an app ---------- */
-button.header-back {
-  flex: none;
-  width: auto;
-  min-height: 36px;
-  margin: 0 0 0 auto;
-  padding: 8px 18px 8px 14px;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--brand-800);
-  background: var(--brand-50);
-  border: 1px solid var(--brand-200);
-  border-radius: 999px;
-  animation: headerBackIn 0.25s ease;
-}
-
-button.header-back svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  transition: transform 0.2s ease;
-}
-
-button.header-back:not(:disabled):hover {
-  filter: none;
-  background: var(--brand-100);
-  border-color: var(--brand-500);
-}
-
-button.header-back:hover svg {
-  transform: translateX(-3px);
-}
-
-button.header-back:active {
-  transform: scale(0.97);
-}
-
-@keyframes headerBackIn {
-  from {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 /* ---------- Buttons ---------- */
 button {
   width: 100%;
@@ -2024,17 +1975,6 @@ button.accordion-header:hover .icon {
     color: rgba(255, 255, 255, 0.78);
   }
 
-  button.header-back {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-
-  button.header-back:not(:disabled):hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.6);
-  }
-
   button.user-menu__trigger {
     min-height: 44px;
     color: #fff;
@@ -2090,15 +2030,6 @@ button.accordion-header:hover .icon {
     gap: 10px;
   }
 
-  button.header-back {
-    padding: 8px 14px 8px 10px;
-    gap: 6px;
-  }
-
-  .header-back__extra {
-    display: none;
-  }
-
   /* Phones: avatar and arrow only, the name is inside the dropdown */
   button.user-menu__trigger {
     padding: 4px 10px 4px 4px;
@@ -2124,18 +2055,6 @@ button.accordion-header:hover .icon {
 
   .brand__text {
     min-width: 0;
-  }
-}
-
-/* ---------- Tiny phones: a round arrow, so the brand name fits in full ---------- */
-@media (max-width: 360px) {
-  button.header-back {
-    width: 44px;
-    padding: 0;
-  }
-
-  .header-back__label {
-    display: none;
   }
 }
 

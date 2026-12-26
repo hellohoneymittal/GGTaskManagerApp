@@ -866,7 +866,7 @@ function SHOW_SPECIFIC_DIV(divId) {
     popup.style.display = "none";
   });
 
-  // Header: account menu on Home, a Back button inside a screen (Script.js)
+  // Keep the signed-in account menu visible across app screens.
   if (typeof updateHeader === "function") updateHeader(divId);
 
   // Show the specific div with the provided divId
